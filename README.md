@@ -1,6 +1,6 @@
 # Yubisha
 
-A local Rust CLI that uses a YubiKey FIDO2 `hmac-secret` credential to derive repeatable responses. It never accesses the OTP application.
+A local Rust CLI that uses a YubiKey FIDO2 `hmac-secret` credential to derive base64 responses. It never accesses the OTP application.
 
 ## Current prototype
 
