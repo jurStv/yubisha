@@ -4,7 +4,7 @@ A local Rust CLI that uses a YubiKey FIDO2 `hmac-secret` credential to derive re
 
 ## Current prototype
 
-This is an early implementation, not yet hardware-validated. It requires a YubiKey that advertises FIDO2 `hmac-secret` and a compatible local `libfido2` installation.
+It requires a YubiKey that advertises FIDO2 `hmac-secret` and a compatible local `libfido2` installation.
 
 - `yubisha init` creates a dedicated discoverable FIDO2 credential on the YubiKey under a stable RP ID and user handle. The authenticator generates/stores its credential ID and secret; the app stores no credential-ID file, input strings, PINs, or responses.
 - `yubisha respond [--max-input-chars N]` reads a hidden string, derives the configured 32-byte salt, discovers the same resident credential by RP ID/user handle, performs the FIDO2 assertion, and copies the Base64 response to the system clipboard. After pasting, press Enter to clear the active clipboard if it still contains this response.
