@@ -4,7 +4,7 @@ A local Rust CLI that uses a YubiKey FIDO2 `hmac-secret` credential to derive re
 
 ## Current prototype
 
-It requires a YubiKey that advertises FIDO2 `hmac-secret` and a compatible local [`libfido2`](https://github.com/yubico/libfido2) installation.
+It requires a YubiKey 5 firmware 5.2+ that advertises FIDO2 `hmac-secret` and a compatible local [`libfido2`](https://github.com/yubico/libfido2) installation. The complete response-and-clipboard flow has not been validated across the support matrix.
 
 - `yubisha init` creates a dedicated discoverable FIDO2 credential on the YubiKey under a stable RP ID and user handle. The authenticator generates/stores its credential ID and secret; the app stores no credential-ID file, input strings, PINs, or responses.
 - `yubisha respond [--max-input-chars N]` reads a hidden string, derives the configured 32-byte salt, discovers the same resident credential by RP ID/user handle, performs the FIDO2 assertion, and copies the Base64 response to the system clipboard. After pasting, press Enter to clear the active clipboard if it still contains this response.
@@ -17,13 +17,25 @@ The defaults are `YUBISHA_RP_ID=yubisha.local` and `YUBISHA_USER_HANDLE=yubisha-
 
 ## Build
 
-Install the native `libfido2` development package for the host, then build offline after Cargo dependencies have been fetched:
+Build separately for each target OS/architecture; the executable is dynamically linked and is not portable between Windows, macOS, and Linux. The Rust code binds to the native `libfido2` C ABI. On Linux, install the distribution's development package (for example, Ubuntu's `libfido2-dev`) to provide the linker library; `pkgconf` is useful for checking the installed version. Keep the native runtime dependency closure managed by the OS package manager rather than copying arbitrary shared libraries.
+
+Build offline after Cargo dependencies have been fetched:
 
 ```sh
 cargo build --release --offline --locked
 ```
 
-The planned library floor is `libfido2 >=1.16.0` on Linux/macOS and `>=1.17.0` on Windows. Windows packaging must use a trusted, non-user-writable DLL location. Linux may require the distribution's non-root HID/udev access rule.
+## Documented platform targets
+
+These are documentation-based support targets; they are **not** all directly hardware-tested:
+
+- **Windows 11 x64:** `libfido2 >=1.17.0`; earlier Windows builds are affected by Yubico's DLL search-path advisory. Package architecture-matched DLLs in a trusted, non-user-writable directory and include the required Visual C++ runtime.
+- **macOS:** the latest two major releases Apple still security-supports, Apple Silicon only; `libfido2 >=1.16.0`.
+- **Linux:** Ubuntu 24.04 LTS x86-64, one currently supported Fedora x86-64 release, and Ubuntu 26.04 ARM64; `libfido2 >=1.16.0`. Use distro-supported non-root HID/udev access rules.
+
+The available offline hardware-validation targets are YubiKey 5 firmware 5.4.3 on Ubuntu 26.04 ARM64 and an Apple Silicon Mac M1; record the exact macOS release locally. No complete response-and-clipboard acceptance run is recorded yet. Other listed combinations remain documentation-supported but untested.
+
+`libfido2` is a native shared library, so a built executable is target-OS/architecture-specific and requires its native dependency closure. Linux runtime packages include OpenSSL 3, libcbor, zlib, and libudev as required by the selected distro package. Use `libfido2-dev` and `pkgconf` for Linux development. Upstream lists no minimum OS version; these support floors are project policy, not upstream guarantees.
 
 ## Run
 
