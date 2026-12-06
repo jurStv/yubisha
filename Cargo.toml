@@ -1,0 +1,13 @@
+[package]
+name = "yubisha"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+arboard = { version = "3.6.1", default-features = false, features = ["wayland-data-control"] }
+base64 = "0.22.1"
+getrandom = "0.3.2"
+rpassword = "7.4.0"
+sha2 = "0.10.9"
+unicode-normalization = "0.1.24"
+zeroize = "1.8.2"
