@@ -10,7 +10,7 @@ What real-hardware acceptance checks must pass before the specification treats a
 
 ## Answer
 
-Run physical acceptance tests only on the available hardware: YubiKey 5 firmware 5.4.3 with Ubuntu 26.04 ARM64 and with an Apple Silicon Mac (record the exact macOS version when tested). Other matrix targets and YubiKey 5 firmware versions may be described as supported from upstream documentation, but must not be described as directly hardware-tested. No special public-facing support labels are required; document the actual tested combinations.
+The user reports the complete flow working on YubiKey 5 firmware 5.4.3 with Ubuntu 26.04 ARM64. This is the only directly confirmed hardware combination; an Apple Silicon Mac M1 is available but no result is recorded, and all other matrix targets/firmwares remain documentation-supported but untested. No raw inputs, PINs, outputs, or test logs were captured. No special public-facing support labels are required; document actual tested combinations.
 
 Run all tests completely offline. Do not use AI/LLM agents or providers during test execution or send them test inputs, PINs, outputs, clipboard contents, logs, crash data, or results. Use synthetic test strings, keep test data and results local, and pre-fetch any dependencies before disconnecting. Tests must not contact external services.
 

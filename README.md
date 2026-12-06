@@ -4,7 +4,7 @@ A local Rust CLI that uses a YubiKey FIDO2 `hmac-secret` credential to derive re
 
 ## Current prototype
 
-It requires a YubiKey 5 firmware 5.2+ that advertises FIDO2 `hmac-secret` and a compatible local [`libfido2`](https://github.com/yubico/libfido2) installation. The complete response-and-clipboard flow has not been validated across the support matrix.
+It requires a YubiKey 5 firmware 5.2+ that advertises FIDO2 `hmac-secret` and a compatible local [`libfido2`](https://github.com/yubico/libfido2) installation. The user reports the complete flow working on a YubiKey 5 firmware 5.4.3 with Ubuntu 26.04 ARM64; other support-matrix combinations have not been hardware-verified.
 
 - `yubisha init` creates a dedicated discoverable FIDO2 credential on the YubiKey under a stable RP ID and user handle. The authenticator generates/stores its credential ID and secret; the app stores no credential-ID file, input strings, PINs, or responses.
 - `yubisha respond [--max-input-chars N]` reads a hidden string, derives the configured 32-byte salt, discovers the same resident credential by RP ID/user handle, performs the FIDO2 assertion, and copies the Base64 response to the system clipboard. After pasting, press Enter to clear the active clipboard if it still contains this response.
@@ -33,7 +33,7 @@ These are documentation-based support targets; they are **not** all directly har
 - **macOS:** the latest two major releases Apple still security-supports, Apple Silicon only; `libfido2 >=1.16.0`.
 - **Linux:** Ubuntu 24.04 LTS x86-64, one currently supported Fedora x86-64 release, and Ubuntu 26.04 ARM64; `libfido2 >=1.16.0`. Use distro-supported non-root HID/udev access rules.
 
-The available offline hardware-validation targets are YubiKey 5 firmware 5.4.3 on Ubuntu 26.04 ARM64 and an Apple Silicon Mac M1; record the exact macOS release locally. No complete response-and-clipboard acceptance run is recorded yet. Other listed combinations remain documentation-supported but untested.
+**Hardware-tested:** YubiKey 5 firmware 5.4.3 on Ubuntu 26.04 ARM64; the user confirms the flow works. No test inputs, PINs, outputs, or logs are recorded. An Apple Silicon Mac M1 is available for testing, but no result is recorded; all other listed combinations remain documentation-supported but untested.
 
 `libfido2` is a native shared library, so a built executable is target-OS/architecture-specific and requires its native dependency closure. Linux runtime packages include OpenSSL 3, libcbor, zlib, and libudev as required by the selected distro package. Use `libfido2-dev` and `pkgconf` for Linux development. Upstream lists no minimum OS version; these support floors are project policy, not upstream guarantees.
 
